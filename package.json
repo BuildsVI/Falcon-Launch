@@ -1,0 +1,44 @@
+{
+  "name": "falcon-launch",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "verify:xchain": "node --experimental-strip-types scripts/verify-xchain.ts",
+    "verify:swap": "node --experimental-strip-types scripts/verify-swap-xchain.ts",
+    "verify:lplock": "node --experimental-strip-types scripts/verify-lplock.ts",
+    "verify:fee": "tsx scripts/verify-platform-fee.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@galaxypay/use-wallet-lute": "^1.1.0",
+    "@perawallet/use-wallet-pera": "^1.0.0",
+    "@tanstack/react-query": "^5.108.4",
+    "@tinymanorg/tinyman-js-sdk": "^5.1.5",
+    "@txnlab/haystack-router": "^3.6.0",
+    "@txnlab/use-wallet": "^5.4.3",
+    "@txnlab/use-wallet-defly": "^5.4.3",
+    "@txnlab/use-wallet-react": "^5.4.3",
+    "@wagmi/core": "^2.22.1",
+    "algosdk": "^3.9.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "viem": "^2.58.8",
+    "wagmi": "^2.19.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "type": "module"
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Docs — man page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#eef1f4}
+a{color:#0a0a0a}a:hover{color:#087f35}
+::selection{background:#0a0a0a;color:#ffffff}
+.btn{font:inherit;cursor:pointer;border-radius:10px;transition:background .12s,color .12s,border-color .12s,box-shadow .12s}
+.btn-primary{background:#0a0a0a;color:#ffffff;border:1px solid #0a0a0a;font-weight:600;box-shadow:0 6px 20px rgba(10,10,10,0.18)}
+.btn-primary:hover:not(:disabled){background:#262626;border-color:#262626}
+.btn-primary:disabled{background:rgba(0,0,0,0.06);color:#80868b;border-color:rgba(0,0,0,0.06);box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:rgba(255,255,255,0.55);color:#0a0a0a;border:1px solid rgba(255,255,255,0.8);box-shadow:0 2px 10px rgba(15,23,42,0.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-ghost:hover{background:rgba(255,255,255,0.85);border-color:rgba(0,0,0,0.15)}
+.seg{font:inherit;cursor:pointer;background:transparent;border:0;border-radius:7px;transition:background .12s,color .12s}
+.seg:hover{color:#0a0a0a}
+.link{font:inherit;background:none;border:0;color:#087f35;cursor:pointer;padding:0}
+.link:hover{color:#0a0a0a;text-decoration:underline}
+.btn:focus-visible,.btn-ghost:focus-visible,.seg:focus-visible,.link:focus-visible,a:focus-visible,.field:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px}
+.field{font:inherit;background:transparent;color:#0a0a0a;border:0;padding:0;width:100%;min-width:0;caret-color:#0a0a0a}
+.field::placeholder{color:#a3a8ae}
+.glass{background:rgba(255,255,255,0.52);border:1px solid rgba(255,255,255,0.75);box-shadow:0 10px 40px rgba(15,23,42,0.08),inset 0 1px 0 rgba(255,255,255,0.9);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+.box{border:1px solid rgba(0,0,0,0.08);border-radius:10px;background:rgba(255,255,255,0.6);transition:border-color .12s,box-shadow .12s}
+.box:focus-within{border-color:rgba(0,0,0,0.35);box-shadow:0 0 0 3px rgba(0,0,0,0.05)}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.crt{position:absolute;inset:0;pointer-events:none;z-index:10;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0.025) 0,rgba(0,0,0,0.025) 1px,transparent 1px,transparent 3px)}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; background: #eef1f4; color: #2a2a2a; font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.65; overflow: hidden">
+<sc-if value="{{crt}}" hint-placeholder-val="{{ false }}"><div class="crt" aria-hidden="true"></div></sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #f3f4f5">
+<div style="position: absolute; top: -60px; left: -40px; right: -40px; display: flex; flex-direction: column; gap: 10px; font-size: clamp(64px, 9vw, 128px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; color: #0a0a0a; opacity: 0.11; filter: blur(7px)">
+<div style="white-space: nowrap">&gt; initializing falcon...</div>
+<div style="white-space: nowrap">chain: algorand ...... OK</div>
+<div style="white-space: nowrap">8F3K2QZL7XM4 confirmed ✓</div>
+<div style="white-space: nowrap">&gt; falcon-1024 :: verify</div>
+<div style="white-space: nowrap">state_proof round 52104377</div>
+<div style="white-space: nowrap">&gt; ready_</div>
+<div style="white-space: nowrap">XQ7KL4MA · D3FL9QZE · LUT3</div>
+<div style="white-space: nowrap">&gt; initializing falcon...</div>
+<div style="white-space: nowrap">chain: algorand ...... OK</div>
+<div style="white-space: nowrap">8F3K2QZL7XM4 confirmed ✓</div>
+<div style="white-space: nowrap">&gt; falcon-1024 :: verify</div>
+<div style="white-space: nowrap">state_proof round 52104377</div>
+<div style="white-space: nowrap">&gt; ready_</div>
+<div style="white-space: nowrap">XQ7KL4MA · D3FL9QZE · LUT3</div>
+</div>
+<div style="position: absolute; top: 18%; right: -140px; width: 520px; height: 520px; border-radius: 50%; background: #1a1a1a; opacity: 0.14; filter: blur(90px)"></div>
+<div style="position: absolute; bottom: -180px; left: -120px; width: 600px; height: 600px; border-radius: 50%; background: #1a1a1a; opacity: 0.10; filter: blur(110px)"></div>
+</div>
+
+<header class="glass" style="position: relative; z-index: 2; border-width: 0 0 1px 0; border-radius: 0">
+<div style="max-width: 1120px; margin: 0 auto; padding: 12px clamp(16px, 3vw, 32px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0a0a0a">
+<span aria-hidden="true" style="display: inline-block; width: 10px; height: 18px; background: #0a0a0a"></span>
+<span style="font-weight: 700; font-size: 15px; letter-spacing: 0.02em">{{tickerDisplay}}</span>
+</a>
+<nav aria-label="pages" style="display: flex; gap: 20px; font-size: 13px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #5f6368; text-decoration: none">main</a>
+<a href="Docs.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; color: #0a0a0a; text-decoration: none; box-shadow: inset 0 -2px 0 #0a0a0a">docs</a>
+</nav>
+</div>
+<a href="Main.dc.html" class="btn-ghost" style="border-radius: 10px; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; font-size: 13px; text-decoration: none">Buy {{tickerDisplay}} →</a>
+</div>
+</header>
+
+<div style="position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) clamp(12px, 3vw, 32px) 48px">
+<div class="glass" style="border-radius: 18px; padding: clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: #5f6368; font-size: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.07)">
+<span>{{tickerUpper}}(1)</span><span>Algorand Memecoin Manual</span><span>{{tickerUpper}}(1)</span>
+</div>
+
+<main style="display: flex; flex-direction: column; gap: 32px">
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 6px 24px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #0a0a0a">NAME</h2>
+<div style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; color: #0a0a0a">{{tokenName}} ({{tickerDisplay}}) — a memecoin on Algorand mainnet.</p>
+<p style="margin: 0">ASA ID {{asaId}} · supply 1,000,000,000 · no team allocation · liquidity locked (LP burned).</p>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 6px 24px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #0a0a0a">HOW TO BUY</h2>
+<div style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0"><span style="color: #0a0a0a">Already on Algorand:</span> connect wallet → opt in → swap. About 30 seconds.</p>
+<p style="margin: 0"><span style="color: #0a0a0a">Coming from Ethereum:</span> Bridge tab → connect MetaMask + Pera/Defly/Lute → start. About 4–7 minutes.</p>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 6px 24px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #0a0a0a">WHAT IS OPT-IN</h2>
+<div style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0">Algorand wallets must accept a token before they can receive it.</p>
+<p style="margin: 0">Opting in locks 0.1 ALGO as minimum balance. It is refunded when you opt out.</p>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 6px 24px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #0a0a0a">WHY ALGORAND / POST-QUANTUM</h2>
+<div style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0">Algorand signs its State Proofs with Falcon, a NIST-selected post-quantum signature scheme, protecting chain history against future quantum computers.</p>
+<p style="margin: 0">It executed its first post-quantum mainnet transaction in 2025 and is rolling out native post-quantum accounts.</p>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 6px 24px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #b45309">RISKS</h2>
+<div style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0">Volatility · low liquidity · bridge risk · smart-contract risk.</p>
+<p style="margin: 0; color: #0a0a0a">Possible total loss. Only use money you can lose.</p>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 6px 24px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #0a0a0a">CONTRACTS &amp; LINKS</h2>
+<div style="grid-column: span 2; min-width: 0; display: grid; grid-template-columns: minmax(80px, max-content) minmax(0, 1fr); gap: 6px 20px">
+<span style="color: #5f6368">ASA ID</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: #0a0a0a; word-break: break-all">{{asaId}} <button class="link" onClick="{{copyAsa}}" style="font-size: 12px">{{copyLabel}}</button></span>
+<span style="color: #5f6368">Pool</span>
+<a href="https://app.tinyman.org/" target="_blank" rel="noopener">Tinyman v2 · {{tickerDisplay}}/ALGO ↗</a>
+<span style="color: #5f6368">Explorer</span>
+<a href="{{explorerHref}}" target="_blank" rel="noopener" style="word-break: break-all">allo.info/asset/{{asaId}} ↗</a>
+</div>
+</section>
+
+</main>
+
+<footer style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(0,0,0,0.07); padding-top: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: #5f6368; font-size: 12px">
+<span>{{tokenName}} 1.0</span><span>December 2026</span><span>{{tickerUpper}}(1)</span>
+</div>
+</footer>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tokenName":{"editor":"text","default":"Falcon","section":"Token"},"ticker":{"editor":"text","default":"FALCON","section":"Token"},"asaId":{"editor":"text","default":"[ASA_ID]","section":"Token"},"crt":{"editor":"boolean","default":false,"section":"Look"},"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { copied: false };
+  }
+  componentWillUnmount() { clearTimeout(this.copyT); }
+  renderVals() {
+    const t = String(this.props.ticker ?? 'FALCON').replace(/^\$/, '').toUpperCase();
+    const asaId = this.props.asaId ?? '[ASA_ID]';
+    return {
+      tokenName: this.props.tokenName ?? 'Falcon',
+      asaId: asaId,
+      tickerDisplay: '$' + t, tickerUpper: t, tickerLower: t.toLowerCase(),
+      crt: this.props.crt ?? false,
+      copyLabel: this.state.copied ? 'copied ✓' : 'copy',
+      copyAsa: () => {
+        try { navigator.clipboard.writeText(asaId); } catch (err) {}
+        this.setState({ copied: true });
+        clearTimeout(this.copyT);
+        this.copyT = setTimeout(() => this.setState({ copied: false }), 1500);
+      },
+      explorerHref: 'https://allo.info/asset/' + encodeURIComponent(asaId)
+    };
+  }
+}
+</script>
+</body>
+</html>
